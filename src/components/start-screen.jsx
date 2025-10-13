@@ -1,5 +1,11 @@
 import bg from "../assets/bg.png";
 
+const env = window.__ENV || {
+  TITLE: "CZ INVADERS",
+  X_LINK: "https://x.com/new",
+  FOOTER: "Arcade Edition",
+};
+
 export default function StartScreen({ onStart }) {
   return (
     <div
@@ -19,7 +25,7 @@ export default function StartScreen({ onStart }) {
       {/* 🔹 content */}
       <div className="relative z-10 text-center flex flex-col items-center space-y-10">
         <h1 className="text-[4rem] md:text-[6rem] font-bold pixel-text neon-glow text-neon-cyan animate-flicker drop-shadow-[0_0_20px_rgba(0,255,255,0.8)]">
-          CZ&nbsp;INVADERS
+          {env.TITLE}
         </h1>
 
         <div className="space-y-2 text-white pixel-text text-lg md:text-xl drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">
@@ -42,7 +48,11 @@ export default function StartScreen({ onStart }) {
         </button>
 
         {/* 🔹 social / X follow button */}
-        <button class="button-45" role="button">
+        <button
+          class="button-45"
+          role="button"
+          onClick={() => window.open(env.X_LINK, "_blank")}
+        >
           Follow&nbsp;Us&nbsp;on&nbsp;X
         </button>
 
@@ -53,7 +63,7 @@ export default function StartScreen({ onStart }) {
         </div>
 
         <p className="text-xs text-gray-400 mt-8 pixel-text">
-          © 2025 – Arcade Edition
+          © 2025 – {new Date().getFullYear()} {env.FOOTER}
         </p>
       </div>
 
